@@ -8,6 +8,21 @@ local global = vim.g
 -- Use clipboard
 opt.clipboard = "unnamedplus"
 
+-- Wayland clipboard integration (wl-clipboard)
+vim.g.clipboard = {
+  name = "wl-clipboard",
+  copy = {
+    ["+"] = "wl-copy --foreground --type text/plain",
+    ["*"] = "wl-copy --foreground --primary --type text/plain",
+  },
+  paste = {
+    ["+"] = "wl-paste --no-newline",
+    ["*"] = "wl-paste --no-newline --primary",
+  },
+  -- Keep foreground wl-copy asynchronous so yanking does not wait for it to exit.
+  cache_enabled = 1,
+}
+
 -- Theme: gruvbox-baby
 vim.g.gruvbox_baby_background_color = "dark"
 vim.g.gruvbox_baby_transparent_mode = true
